@@ -11,7 +11,7 @@
     <AssemblyName>UniversalServerSelector</AssemblyName>
     <RootNamespace>UniversalServerSelector</RootNamespace>
     <Product>Universal Server Selector</Product>
-    <Version>0.5.1</Version>
+    <Version>0.5.2</Version>
     <!-- "full" or "lite" for release zips (scripts/package.ps1); empty for local builds. The updater uses it. -->
     <ReleaseFlavor Condition="'$(ReleaseFlavor)' == ''"></ReleaseFlavor>
   </PropertyGroup>

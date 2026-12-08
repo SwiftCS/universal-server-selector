@@ -159,12 +159,17 @@ public static class FirewallManager
         var ip = address[..slash];
         var suffix = address[(slash + 1)..];
         int prefix;
-        if (System.Net.IPAddress.TryParse(suffix, out var mask) && mask.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+        // Check for a prefix length first: IPAddress.TryParse would read "24" as the address 0.0.0.24.
+        if (int.TryParse(suffix, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out prefix))
+        {
+            if (prefix > 32) return address;
+        }
+        else if (System.Net.IPAddress.TryParse(suffix, out var mask) && mask.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
         {
             var bits = mask.GetAddressBytes().Aggregate(0u, (acc, b) => (acc << 8) | b);
             prefix = System.Numerics.BitOperations.PopCount(bits);
         }
-        else if (!int.TryParse(suffix, out prefix))
+        else
         {
             return address;
         }
