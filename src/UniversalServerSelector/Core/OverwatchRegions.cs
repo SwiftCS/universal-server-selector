@@ -55,8 +55,9 @@ public static class OverwatchRegions
         new("gen1", "Hamina (Finland)", 27.20, 60.57, new[] { "europe-north1" }, Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>()),
 
         // North America
+        // 66.40.191.0/24 is left out: it hosts Overwatch's login/lobby (TCP 3724), and blocking it stops the game connecting.
         new("lax1", "Los Angeles (California)", -118.24, 34.05, Array.Empty<string>(), Array.Empty<string>(),
-            new[] { "66.40.176.0/22", "66.40.180.0/22", "66.40.185.0/24", "66.40.186.0/24", "66.40.187.0/24", "66.40.188.0/23", "66.40.190.0/24", "66.40.191.0/24", "137.221.68.0/24", "37.244.38.0/24" },
+            new[] { "66.40.176.0/22", "66.40.180.0/22", "66.40.185.0/24", "66.40.186.0/24", "66.40.187.0/24", "66.40.188.0/23", "66.40.190.0/24", "137.221.68.0/24", "37.244.38.0/24" },
             new[] { "137.221.68.1", "37.244.38.1" }),
         new("guw", "Oregon and Los Angeles (US West)", -120.50, 44.00, new[] { "us-west1", "us-west2" }, Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>()),
         new("ord1", "Chicago (Illinois)", -87.63, 41.88, Array.Empty<string>(), Array.Empty<string>(),

@@ -517,7 +517,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             var item = new PopItem(pop);
             var isBlocked = game.Blocked.TryGetValue(pop.Code, out var rule);
             item.Allowed = !isBlocked;
-            item.SetFirewallState(isBlocked, isBlocked && !FirewallManager.SameAddresses(rule!.Ips, pop.RelayIps));
+            item.SetFirewallState(isBlocked, isBlocked && !FirewallManager.RuleMatches(rule!, game.Info, pop));
             game.Items.Add(item);
             if (game != _game) continue;
             item.PropertyChanged += Item_PropertyChanged;
@@ -550,7 +550,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         foreach (var item in game.Items)
         {
             var isBlocked = game.Blocked.TryGetValue(item.Pop.Code, out var rule);
-            item.SetFirewallState(isBlocked, isBlocked && !FirewallManager.SameAddresses(rule!.Ips, item.Pop.RelayIps));
+            item.SetFirewallState(isBlocked, isBlocked && !FirewallManager.RuleMatches(rule!, game.Info, item.Pop));
         }
         RefreshSummary();
     }

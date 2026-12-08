@@ -79,7 +79,8 @@ public sealed class PopItem : INotifyPropertyChanged
 
     /// <summary>"blocked", "outdated", "pending" or "" for the little pill on the card.</summary>
     public string TagKind =>
-        IsPending ? "pending"
+        _stale && !Allowed ? "outdated" // still blocked, but the rule is out of date: Apply refreshes it
+        : IsPending ? "pending"
         : _stale ? "outdated"
         : _blockedNow ? "blocked"
         : "";
@@ -87,7 +88,7 @@ public sealed class PopItem : INotifyPropertyChanged
     public string TagText => TagKind switch
     {
         "pending" => Allowed ? "WILL UNBLOCK" : "WILL BLOCK",
-        "outdated" => "IPS CHANGED",
+        "outdated" => "NEEDS APPLY",
         "blocked" => "BLOCKED",
         _ => "",
     };

@@ -20,6 +20,7 @@ public enum RegionSource
 /// <param name="SdrAppId">Steam app id whose relay list holds the regions (Steam relay games only).</param>
 /// <param name="SteamAppId">The game's Steam app id, for its icon.</param>
 /// <param name="SteamClientIcon">Hash of the game's Steam desktop icon, shown when the exe isn't found (the "clienticon" in Steam's app info).</param>
+/// <param name="BlockUdpOnly">Block only UDP (match traffic), so login and lobby services over TCP in the same ranges keep working.</param>
 public sealed record GameInfo(
     string Id,
     string Name,
@@ -31,7 +32,8 @@ public sealed record GameInfo(
     RegionSource Source,
     int SdrAppId = 0,
     int SteamAppId = 0,
-    string? SteamClientIcon = null)
+    string? SteamClientIcon = null,
+    bool BlockUdpOnly = false)
 {
     /// <summary>Where the exe lives, for "pick it here" hints.</summary>
     public string ExeFolderHint
@@ -60,10 +62,11 @@ public static class Games
         SteamAppId: 730, SteamClientIcon: "324b323045b09bace182f928f4104dfcd93cb7f3");
 
     // Steam installs put Overwatch.exe in the game folder; Battle.net installs use _retail_.
+    // Matches are UDP; login and lobby (TCP 1119/3724/443) can sit in the same Blizzard ranges, so only UDP is blocked.
     public static readonly GameInfo Overwatch = new(
         "overwatch", "Overwatch", "Overwatch", "OW", "Overwatch.exe",
         "Overwatch", new[] { "Overwatch.exe", @"_retail_\Overwatch.exe" }, RegionSource.Overwatch,
-        SteamAppId: 2357570, SteamClientIcon: "c05905cbf26020ffefcae9b39038d9ad523e2d68");
+        SteamAppId: 2357570, SteamClientIcon: "c05905cbf26020ffefcae9b39038d9ad523e2d68", BlockUdpOnly: true);
 
     public static IReadOnlyList<GameInfo> All { get; } = new[] { Deadlock, CounterStrike2, Overwatch };
 

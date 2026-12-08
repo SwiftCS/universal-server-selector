@@ -25,10 +25,17 @@ public static class FirewallManager
     private const int DirectionOut = 2;
     private const int ActionBlock = 0;
     private const int ProtocolAny = 256;
+    private const int ProtocolUdp = 17;
     private const int ProfilesAll = 0x7FFFFFFF;
 
-    /// <summary>One of our rules: the IPs it blocks and the program it is limited to (null = all programs).</summary>
-    public sealed record BlockRule(HashSet<string> Ips, string? Program);
+    /// <summary>One of our rules: the IPs it blocks, the program it is limited to (null = all programs) and its protocol.</summary>
+    public sealed record BlockRule(HashSet<string> Ips, string? Program, int Protocol);
+
+    private static int ProtocolFor(GameInfo game) => game.BlockUdpOnly ? ProtocolUdp : ProtocolAny;
+
+    /// <summary>True when a rule still blocks exactly what the region needs (same addresses, same protocol).</summary>
+    public static bool RuleMatches(BlockRule rule, GameInfo game, Pop pop) =>
+        rule.Protocol == ProtocolFor(game) && SameAddresses(rule.Ips, pop.RelayIps);
 
     public static bool IsAdministrator()
     {
@@ -73,7 +80,8 @@ public static class FirewallManager
 
             string? addresses = rule.RemoteAddresses;
             string? program = rule.ApplicationName;
-            result[parsed.Code] = new BlockRule(ParseAddresses(addresses), string.IsNullOrWhiteSpace(program) ? null : program);
+            int protocol = rule.Protocol;
+            result[parsed.Code] = new BlockRule(ParseAddresses(addresses), string.IsNullOrWhiteSpace(program) ? null : program, protocol);
         }
         return result;
     }
@@ -95,7 +103,7 @@ public static class FirewallManager
             rule.Grouping = Group;
             if (program is not null)
                 rule.ApplicationName = program;
-            rule.Protocol = ProtocolAny;
+            rule.Protocol = ProtocolFor(game);
             rule.RemoteAddresses = string.Join(",", pop.RelayIps);
             rule.Direction = DirectionOut;
             rule.Action = ActionBlock;

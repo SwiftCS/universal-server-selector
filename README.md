@@ -57,7 +57,7 @@ Overwatch isn't on Steam's relay network, and Blizzard doesn't publish a server 
 - **Google Cloud's and AWS's official IP lists** for that region (`cloud.json` and `ip-ranges.json`), downloaded live like the Steam lists and saved for offline use, and
 - **Blizzard's own data center ranges** (network AS57976) whose city is identified in public routing data.
 
-Only ranges tied to a known city are used, so Battle.net services like login and matchmaking aren't blocked. Regions include Doha (Qatar), Dammam (Saudi Arabia), Bahrain, Amsterdam, Paris, Finland, Los Angeles, Chicago, US West, São Paulo, Tokyo, Singapore, Seoul, Taipei and Sydney. Some cloud regions don't answer pings, so they show **n/a**.
+Only ranges tied to a known city are used, and Overwatch rules block **UDP only** (match traffic). Login, lobby and Battle.net use TCP, so they keep working even where Blizzard runs them in the same ranges as game servers. Regions include Doha (Qatar), Dammam (Saudi Arabia), Bahrain, Amsterdam, Paris, Finland, Los Angeles, Chicago, US West, São Paulo, Tokyo, Singapore, Seoul, Taipei and Sydney. Some cloud regions don't answer pings, so they show **n/a**.
 
 To check it's working, start a match and press **Ctrl+Shift+N**: the network overlay shows the server code (for example `AMS1` for Amsterdam or `GMEC1` for Doha).
 
